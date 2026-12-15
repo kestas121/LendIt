@@ -1,0 +1,10 @@
+# Build output
+dist/
+build/
+
+# Test coverage
+coverage/
+
+# Generated and minified files
+*.min.js
+*.min.css
