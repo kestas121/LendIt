@@ -28,6 +28,7 @@ app.use((err, req, res, _next) => {
 });
 
 console.log("------Initial commit ----");
+console.log("------test merge ----");
 app.listen(config.port, () => {
   console.log(`Server is running on port ${config.port}`);
   console.log(`Environment: ${config.environment}`);
