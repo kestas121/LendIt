@@ -4,6 +4,7 @@ import cors from "cors"
 
 
 import config from "./core/config.js";
+import itemsRouter from "./routes/items.routes.js";
 
 const app = express();
 
@@ -15,6 +16,8 @@ app.use(
 );
 
 app.use(express.json());
+
+app.use("/api/items", itemsRouter);
 
 
 

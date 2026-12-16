@@ -1,5 +1,6 @@
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 -- 1. ROLES
 
@@ -140,4 +141,10 @@ ON items(created_at);
 
 CREATE INDEX items_title_lower_idx
 ON items(LOWER(title));
+
+CREATE INDEX items_title_trgm_idx
+ON items USING GIN (title gin_trgm_ops);
+
+CREATE INDEX items_description_trgm_idx
+ON items USING GIN (description gin_trgm_ops);
 
