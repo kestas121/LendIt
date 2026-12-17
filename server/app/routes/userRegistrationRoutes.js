@@ -1,8 +1,8 @@
 import express from "express";
 
-import { validateRegisterBody } from "../schemas/authentication.js";
+import { validateRegisterBody } from "../schemas/userRegistration.js";
 
-export const createAuthenticationRouter = (AuthenticationController) => {
+export const createUserRegistrationRouter = (userRegistrationController) => {
     const router = express.Router();
 
     router.post("/register", (req, res, next) => {
@@ -30,7 +30,7 @@ export const createAuthenticationRouter = (AuthenticationController) => {
                 .json({ error: "Registracijos duomenys netinkami.", errors });
         }
 
-        return AuthenticationController.register(req, res, next);
+        return userRegistrationController.register(req, res, next);
     });
 
     return router;

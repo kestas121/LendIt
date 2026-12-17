@@ -1,6 +1,6 @@
 import argon2 from "argon2";
 
-export const createAuthenticationService = (usersRepository) => {
+export const createUserRegistrationService = (usersRepository) => {
     const register = async (data) => {
         const name = data.name.trim();
         const email = data.email.trim().toLowerCase();

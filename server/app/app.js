@@ -9,13 +9,13 @@ import pool from "./database/database.js";
 import { createUsersRepository } from "./repositories/usersRepository.js";
 
 // Services
-import { createAuthenticationService } from "./services/authenticationService.js";
+import { createUserRegistrationService } from "./services/userRegistrationService.js";
 
 // Controllers
-import { createAuthenticationController } from "./controllers/authenticationController.js";
+import { createUserRegistrationController } from "./controllers/userRegistrationController.js";
 
 //Routes
-import { createAuthenticationRouter } from "./routes/authenticationRoutes.js";
+import { createUserRegistrationRouter } from "./routes/userRegistrationRoutes.js";
 
 const app = express();
 
@@ -32,20 +32,20 @@ app.use(express.json());
 const usersRepository = createUsersRepository(pool);
 
 // Servisų sukūrimas
-const authenticationService = createAuthenticationService(usersRepository);
+const userRegistrationService = createUserRegistrationService(usersRepository);
 
 // Valdiklių (controllers) sukūrimas
-const authenticationController = createAuthenticationController(
-    authenticationService,
+const userRegistrationController = createUserRegistrationController(
+    userRegistrationService,
 );
 
 // Maršrytų sukūrimas
-const authenticationRouter = createAuthenticationRouter(
-    authenticationController,
+const userRegistrationRouter = createUserRegistrationRouter(
+    userRegistrationController,
 );
 
 // api mmaršrutų registravimas
-app.use("/api/v1/auth", authenticationRouter);
+app.use("/api/v1/auth", userRegistrationRouter);
 
 // Centralizuotas klaidų apdorojimas
 app.use((err, req, res, _next) => {
