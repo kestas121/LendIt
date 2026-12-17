@@ -23,5 +23,18 @@ export const createUsersRepository = (pool) => {
         return result.rows[0] ?? null;
     };
 
-    return { findByEmail, findRoleByName };
+    // naudotojo sukūrimas
+    const createUser = async ({ roleId, name, email, passwordHash }) => {
+        const result = await pool.query(
+            `INSERT INTO users (role_id, name, email, password_hash, is_active)
+            VALUES ($1, $2, $3, $4, FALSE)
+            RETURNING id, name, email, is_active
+            `,
+            [roleId, name, email, passwordHash],
+        );
+
+        return result.rows[0];
+    };
+
+    return { findByEmail, findRoleByName, createUser };
 };
