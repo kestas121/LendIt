@@ -11,10 +11,14 @@ export default defineConfig([
     extends: ["js/recommended"],
     languageOptions: { globals: globals.node },
     rules: {
-      "no-unused-vars": "warn",
+      "no-unused-vars": [
+        "warn",
+        {
+          argsIgnorePattern: "^_",
+        },
+      ],
       eqeqeq: "error",
       curly: "error",
-      argsIgnorePattern: "^_",
     },
   },
   eslintPluginPrettierRecommended,
