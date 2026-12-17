@@ -56,13 +56,13 @@ const registerSchema = {
     errorMessage: {
         required: {
             name: "Vardas privalomas.",
-            email: "El .paštas privalomas",
-            password: "Slaptažodis privalomas",
-            repeatPassword: "Pakartokite slaptažodį",
+            email: "El. paštas privalomas.",
+            password: "Slaptažodis privalomas.",
+            repeatPassword: "Pakartokite slaptažodį.",
             privacyPolicyAccepted: "Privalote sutikti su privatumo politika.",
         },
 
-        additionalProperties: "Pateikti neleistini registracijos duomenys",
+        additionalProperties: "Pateikti neleistini registracijos duomenys.",
     },
 };
 
